@@ -1,0 +1,14 @@
+/vendor/
+/composer.lock
+/.phpunit.result.cache
+/build/node_modules/
+/dist/
+
+.env
+.env.*
+configuration.php
+*.log
+
+.idea/
+.vscode/
+.DS_Store

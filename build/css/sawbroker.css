@@ -1,0 +1,97 @@
+/*
+ * Source for modules/addons/sawbroker/assets/sawbroker.css — run `npm run css` in build/.
+ *
+ * No preflight: it would restyle the host's whole WHMCS theme. Utilities are
+ * prefixed (sb:) and !important, because WHMCS themes ship unlayered Bootstrap,
+ * which would otherwise beat every layered Tailwind rule.
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme) prefix(sb);
+@import 'tailwindcss/utilities.css' layer(utilities) important;
+@import './saw-theme.css';
+@import './fonts.css';
+
+@source '../../modules/addons/sawbroker/lib';
+@source '../../modules/addons/sawbroker/assets/sawbroker.js';
+
+@utility bg-gradient-1 {
+	background: radial-gradient(86.76% 89.09% at 50% 10.91%, #f7f9ff 0%, #f7f9ff 74.75%, #dbe8fb 100%);
+}
+
+@utility bg-gradient-5 {
+	background: linear-gradient(310.48deg, #94b9f2 -210.97%, #edf3fd 104.53%);
+}
+
+/* saw-marketplace's .text-gradient, without its scroll-driven animation. */
+@utility text-gradient {
+	background: linear-gradient(99.23deg, #195fcb 3.86%, #0c2d60 20.32%, #195fcb 105.29%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+@utility shadow-tile {
+	box-shadow:
+		0 1px 2px 0 rgba(76, 138, 233, 0.06),
+		0 1px 3px 0 rgba(76, 138, 233, 0.1);
+}
+
+.sawbroker,
+.sawbroker *,
+.sawbroker ::before,
+.sawbroker ::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	border: 0 solid;
+}
+
+.sawbroker {
+	font-family: var(--sb-font-sans);
+	line-height: 1.5;
+	color: var(--sb-color-slate-600);
+	-webkit-font-smoothing: antialiased;
+}
+
+.sawbroker :is(h1, h2, h3, h4, h5, h6) {
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: 1.2;
+}
+
+.sawbroker ul {
+	list-style: none;
+}
+
+.sawbroker a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.sawbroker img {
+	display: block;
+	max-width: 100%;
+}
+
+html:has(dialog.sawbroker-modal[open]) {
+	overflow: hidden;
+}
+
+/* On phones the modal's close button sits on the header row; make room for it. */
+@media (width < 40rem) {
+	.sawbroker-modal .sawbroker-intro-header {
+		padding-inline-end: 2.5rem;
+	}
+}
+
+/* Full-screen modal on phones: the intro fills it edge to edge. Layered, so it
+   can outrank the !important rounded utility on the intro. */
+@layer utilities {
+	@media (width < 40rem) {
+		.sawbroker-modal .sawbroker {
+			min-height: 100dvh;
+			padding-block: 1rem !important;
+			border-radius: 0 !important;
+		}
+	}
+}

@@ -1,0 +1,16 @@
+{
+  "name": "sawbroker-build",
+  "private": true,
+  "description": "Dev-time CSS build and standalone preview for the SAW.com WHMCS addon. Not shipped.",
+  "scripts": {
+    "css": "tailwindcss -i css/sawbroker.css -o ../modules/addons/sawbroker/assets/sawbroker.css --minify",
+    "css:watch": "tailwindcss -i css/sawbroker.css -o ../modules/addons/sawbroker/assets/sawbroker.css --minify --watch",
+    "preview": "php -S localhost:8090 preview/router.php",
+    "dev": "concurrently -k -n css,php \"npm:css:watch\" \"npm:preview\""
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.0",
+    "concurrently": "^9.2.0",
+    "tailwindcss": "^4.2.0"
+  }
+}
